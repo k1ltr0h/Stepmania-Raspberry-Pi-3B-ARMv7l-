@@ -124,7 +124,9 @@ if(WITH_SSE2)
   if(MSVC)
     set(SM_COMPILE_FLAGS "${SM_COMPILE_FLAGS} /arch:SSE2")
   else()
-    set(SM_COMPILE_FLAGS "${SM_COMPILE_FLAGS} -msse2")
+    if(CMAKE_SYSTEM_PROCESSOR MATCHES "x86_64|i.86|amd64")
+      set(SM_COMPILE_FLAGS "${SM_COMPILE_FLAGS} -msse2")
+    endif()
   endif()
 endif()
 
@@ -330,7 +332,16 @@ list(APPEND SMDATA_LINK_LIB
   "glew"
   "jpeg"
 )
-include(../extern/CMakeProject-mmmagic.cmake)
+set(stepmania_is_x86_architecture FALSE)
+if(CMAKE_SYSTEM_PROCESSOR MATCHES "x86_64|amd64|i.86|i686")
+  set(stepmania_is_x86_architecture TRUE)
+endif()
+
+if(stepmania_is_x86_architecture)
+  include(../extern/CMakeProject-mmmagic.cmake)
+else()
+  message(STATUS "Skipping libmmmagic (Minimaid) on ${CMAKE_SYSTEM_PROCESSOR}")
+endif()
 
 if (HAS_MP3)
   list(FIND SMDATA_LINK_LIB "jsoncpp" JSON_INDEX)

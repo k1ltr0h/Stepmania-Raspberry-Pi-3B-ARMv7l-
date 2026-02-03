@@ -303,15 +303,13 @@ if(NOT APPLE)
         "arch/Lights/LightsDriver_Linux_PIUIO.cpp"
         "arch/Lights/LightsDriver_Linux_PIUIO_Leds.cpp"
         "arch/Lights/LightsDriver_LinuxWeedTech.cpp"
-        "arch/Lights/LightsDriver_LinuxParallel.cpp"
       )
       list(APPEND SMDATA_ARCH_LIGHTS_HPP
         "arch/Lights/LightsDriver_Linux_PIUIO.h"
         "arch/Lights/LightsDriver_Linux_PIUIO_Leds.h"
         "arch/Lights/LightsDriver_LinuxWeedTech.h"
-        "arch/Lights/LightsDriver_LinuxParallel.h"
       )
-      if (WITH_PARALLEL_PORT)
+      if (WITH_PARALLEL_PORT AND CMAKE_SYSTEM_PROCESSOR MATCHES "x86_64|i.86|amd64")
         list(APPEND SMDATA_ARCH_LIGHTS_SRC
           "arch/Lights/LightsDriver_LinuxParallel.cpp"
         )
@@ -319,7 +317,7 @@ if(NOT APPLE)
           "arch/Lights/LightsDriver_LinuxParallel.h"
         )
       endif()
-      if (WITH_MINIMAID)
+      if (WITH_MINIMAID AND (CMAKE_SYSTEM_PROCESSOR MATCHES "x86_64|i.86|amd64|i686"))
         list(APPEND SMDATA_ARCH_LIGHTS_SRC
           "arch/Lights/LightsDriver_LinuxMinimaid.cpp"
         )

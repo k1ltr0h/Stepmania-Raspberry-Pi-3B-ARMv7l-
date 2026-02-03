@@ -188,3 +188,7 @@ BuildLog.htm
 *.swp
 *.pc
 *.d
+
+# --- allow vendored ffmpeg source for ARMv7 build ---
+!extern/ffmpeg-linux-2.1.3/
+!extern/ffmpeg-linux-2.1.3/**

@@ -244,6 +244,11 @@ bool GetThreadBacktraceContext( uint64_t ThreadID, BacktraceContext *ctx )
 	ctx->PC = (void *)ptrace( PTRACE_PEEKUSER, pid_t(ThreadID), (void *)(PT_NIP<<2), 0 );
 	if( errno )
 		return false;
+#elif defined(__arm__) || defined(__ARM_ARCH) || defined(__aarch64__)
+        /* ARM: no hay implementación de obtención de registros/backtrace aquí.
+         * Esto solo afecta el crash handler (diagnóstico). Degradamos limpiamente. */
+        PtraceDetach( int(ThreadID) );
+        return false;
 #else
 #error GetThreadBacktraceContext: which arch?
 #endif

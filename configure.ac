@@ -191,8 +191,12 @@ AC_C_BIGENDIAN(
 AC_ARG_WITH(sse2, AC_HELP_STRING([--with-sse2], [Enable SSE2 optimization]), with_sse2=$withval, with_sse2=no)
 
 if test "$with_sse2" = "yes"; then
-	CFLAGS="$CFLAGS -msse2"
-	CXXFLAGS="$CXXFLAGS -msse2"
+	case "$host_cpu" in
+	i*86|x86_64|amd64)
+		CFLAGS="$CFLAGS -msse2"
+		CXXFLAGS="$CXXFLAGS -msse2"
+	;;
+	esac
 fi
 
 AC_ARG_WITH(prof, AS_HELP_STRING([--with-prof],[Enable profiling]), with_prof=$withval, with_prof=no)

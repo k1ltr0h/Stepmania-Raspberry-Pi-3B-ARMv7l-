@@ -46,7 +46,9 @@ endif()
 
 if (NOT WITH_EXTERNAL_WARNINGS)
   list(APPEND FFMPEG_CONFIGURE
-    "--extra-cflags=-w"
+    "--arch=arm"
+    "--cpu=armv7-a"
+    "--extra-cflags=-w -march=armv7-a -mfpu=neon -mfloat-abi=hard"
   )
 endif()
 

@@ -448,7 +448,8 @@ void GameState::JoinPlayer( PlayerNumber pn )
 
 	Message msg( MessageIDToString(Message_PlayerJoined) );
 	msg.SetParam( "Player", pn );
-	MESSAGEMAN->Broadcast( msg );
+	if (MESSAGEMAN)
+		MESSAGEMAN->Broadcast( msg );
 }
 
 void GameState::UnjoinPlayer( PlayerNumber pn )
@@ -479,7 +480,8 @@ void GameState::UnjoinPlayer( PlayerNumber pn )
 
 	Message msg( MessageIDToString(Message_PlayerUnjoined) );
 	msg.SetParam( "Player", pn );
-	MESSAGEMAN->Broadcast( msg );
+	if (MESSAGEMAN)
+		MESSAGEMAN->Broadcast( msg );
 
 	// If there are no players left, reset some non-player-specific stuff, too.
 	if( this->GetMasterPlayerNumber() == PLAYER_INVALID )
